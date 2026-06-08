@@ -65,6 +65,27 @@ describe('Products API (e2e)', () => {
     return res.json() as Product;
   }
 
+  // ─── GET /products/health ─────────────────────────────────────────────────
+
+  describe('GET /products/health', () => {
+    it('200 – returns health status with postgresql connectivity', async () => {
+      const res = await app.inject({
+        method: 'GET',
+        url: '/products/health',
+      });
+
+      expect(res.statusCode).toBe(200);
+      const body = res.json();
+      expect(body).toEqual({
+        status: 'ok',
+        service: 'products',
+        dependencies: {
+          postgresql: 'connected',
+        },
+      });
+    });
+  });
+
   // ─── POST /products ───────────────────────────────────────────────────────
 
   describe('POST /products', () => {

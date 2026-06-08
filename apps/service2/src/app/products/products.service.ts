@@ -51,4 +51,25 @@ export class ProductsService {
     const product = await this.findOne(id);
     await this.productRepository.remove(product);
   }
+
+  async checkHealth(): Promise<{ status: string; service: string; dependencies: { postgresql: string } }> {
+    let postgresqlStatus: string;
+    let status: string;
+    try {
+      await this.productRepository.query('SELECT 1');
+      postgresqlStatus = 'connected';
+      status = 'ok';
+    } catch (error) {
+      postgresqlStatus = 'disconnected';
+      status = 'degraded';
+    }
+
+    return {
+      status,
+      service: 'products',
+      dependencies: {
+        postgresql: postgresqlStatus,
+      },
+    };
+  }
 }

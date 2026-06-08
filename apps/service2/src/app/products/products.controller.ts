@@ -24,6 +24,11 @@ export class ProductsController {
     return this.productsService.create(createProductDto);
   }
 
+  @Get('health')
+  health() {
+    return this.productsService.checkHealth();
+  }
+
   @Get()
   findAll() {
     return this.productsService.findAll();

@@ -24,6 +24,11 @@ export class UsersController {
     return this.usersService.create(createUserDto);
   }
 
+  @Get('health')
+  health() {
+    return this.usersService.checkHealth();
+  }
+
   @Get()
   findAll() {
     return this.usersService.findAll();

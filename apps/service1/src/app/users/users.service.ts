@@ -51,4 +51,25 @@ export class UsersService {
     const user = await this.findOne(id);
     await this.userRepository.remove(user);
   }
+
+  async checkHealth(): Promise<{ status: string; service: string; dependencies: { postgresql: string } }> {
+    let postgresqlStatus: string;
+    let status: string;
+    try {
+      await this.userRepository.query('SELECT 1');
+      postgresqlStatus = 'connected';
+      status = 'ok';
+    } catch (error) {
+      postgresqlStatus = 'disconnected';
+      status = 'degraded';
+    }
+
+    return {
+      status,
+      service: 'users',
+      dependencies: {
+        postgresql: postgresqlStatus,
+      },
+    };
+  }
 }

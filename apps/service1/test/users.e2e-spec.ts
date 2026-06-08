@@ -63,6 +63,27 @@ describe('Users API (e2e)', () => {
     return res.json() as User;
   }
 
+  // ─── GET /users/health ────────────────────────────────────────────────────
+
+  describe('GET /users/health', () => {
+    it('200 – returns health status with postgresql connectivity', async () => {
+      const res = await app.inject({
+        method: 'GET',
+        url: '/users/health',
+      });
+
+      expect(res.statusCode).toBe(200);
+      const body = res.json();
+      expect(body).toEqual({
+        status: 'ok',
+        service: 'users',
+        dependencies: {
+          postgresql: 'connected',
+        },
+      });
+    });
+  });
+
   // ─── POST /users ──────────────────────────────────────────────────────────
 
   describe('POST /users', () => {
