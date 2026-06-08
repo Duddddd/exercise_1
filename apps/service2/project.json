@@ -1,0 +1,42 @@
+{
+  "name": "service2",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/service2/src",
+  "projectType": "application",
+  "tags": ["type:app", "scope:service2"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/service2",
+        "main": "apps/service2/src/main.ts",
+        "tsConfig": "apps/service2/tsconfig.app.json",
+        "assets": []
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node -r tsconfig-paths/register apps/service2/src/main.ts",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/apps/service2"],
+      "options": {
+        "jestConfig": "apps/service2/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "test-e2e": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/apps/service2-e2e"],
+      "options": {
+        "jestConfig": "apps/service2/jest.e2e.config.ts",
+        "passWithNoTests": true
+      }
+    }
+  }
+}
