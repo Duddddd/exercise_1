@@ -1,0 +1,89 @@
+---
+description: "Mandatory workflow for every code change in this project"
+alwaysApply: true
+---
+
+# Agent Workflow Rules
+
+## Core rule
+
+When making any code change in this project, the task is not finished until the relevant tests have been updated and executed successfully.
+
+Do not consider the work complete immediately after editing implementation code.
+
+## Required workflow
+
+For every requested change:
+
+1. Understand the existing behavior and relevant files.
+2. Make the implementation change.
+3. Update or add tests that cover the changed behavior.
+4. Run the relevant test command.
+5. If tests fail, fix the code or tests and run them again.
+6. Only report completion after the relevant tests pass.
+
+## Test expectations
+
+- If behavior changes, update existing tests or add new tests.
+- If a bug is fixed, add a regression test when possible.
+- If no test is needed, explicitly explain why.
+- Prefer the smallest relevant test scope first.
+- If the project has E2E tests for this flow, run the E2E tests before saying the task is done.
+
+## Server / local validation
+
+When the change affects runtime behavior:
+
+1. Start or restart the local server using the project’s normal command.
+2. Verify that the server starts without errors.
+3. Run the relevant E2E tests against the running server.
+
+## Project-specific commands
+
+### Running services
+
+To run service1:
+```
+npx nx serve service1
+```
+
+To run service2:
+```
+npx nx serve service2
+```
+
+### Running E2E tests
+
+To run service1 E2E tests:
+```
+npx nx run service1:test-e2e
+```
+
+To run service2 E2E tests:
+```
+npx nx run service2:test-e2e
+```
+
+### Shutting down services
+
+To shut down a running service, use `Ctrl+C` in the terminal where the service is running.
+
+## Completion criteria
+
+Before saying “done”, verify:
+
+- Implementation was changed.
+- Tests were updated or a clear reason was given why no test was needed.
+- Relevant tests were run.
+- E2E tests were run when the change affects user-facing or API behavior.
+- All executed checks passed.
+
+## Reporting format
+
+At the end of the task, report:
+
+- What changed.
+- Which tests were added or updated.
+- Which commands were run.
+- Whether all checks passed.
+- Any remaining risk or follow-up.
