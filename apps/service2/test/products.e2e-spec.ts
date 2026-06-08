@@ -10,17 +10,7 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ProductsModule } from '../src/app/products/products.module';
 import { Product } from '@exercise1/database';
-
-const DB_CONFIG = {
-  type: 'postgres' as const,
-  host: process.env.DATABASE_HOST ?? 'localhost',
-  port: parseInt(process.env.DATABASE_PORT ?? '5432', 10),
-  username: process.env.DATABASE_USER ?? 'postgres',
-  password: process.env.DATABASE_PASSWORD ?? 'postgres',
-  database: process.env.DATABASE_NAME ?? 'exercise_db_test',
-  entities: [Product],
-  synchronize: true,
-};
+import { createTestDbConfig } from '@exercise1/test-utils';
 
 describe('Products API (e2e)', () => {
   let app: NestFastifyApplication;
@@ -28,7 +18,7 @@ describe('Products API (e2e)', () => {
 
   beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [TypeOrmModule.forRoot(DB_CONFIG), ProductsModule],
+      imports: [TypeOrmModule.forRoot(createTestDbConfig([Product])), ProductsModule],
     }).compile();
 
     app = moduleFixture.createNestApplication<NestFastifyApplication>(

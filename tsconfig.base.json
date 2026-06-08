@@ -17,7 +17,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@exercise1/database": ["libs/database/src/index.ts"]
+      "@exercise1/database": ["libs/database/src/index.ts"],
+      "@exercise1/test-utils": ["libs/test-utils/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
